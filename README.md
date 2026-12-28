@@ -5,7 +5,7 @@ Unlike prior medical VQA benchmarks that typically contain ≤1 image per case, 
 
 > **December 2026 update.** [MedThinkVQA FullView](https://huggingface.co/datasets/bio-nlp-umass/MedThinkVQA-FullView) restores image areas cropped by the original 480 × 480 previews. FullView also removes 19 images assigned to the wrong training cases. The retained cases keep their split, questions and answers.
 >
-> Under the [Eurorad terms](https://www.eurorad.org/terms-and-conditions), both current releases provide only case numbers and image IDs for cases published before July 6, 2015. The downloadable splits contain **2,917 train cases and 552 test cases**.
+> Both releases now include [direct links to all 4,598 Eurorad cases published before July 6, 2015](https://github.com/benluwang/MedThinkVQA/blob/main/EURORAD_LINKS.md). In line with the [Eurorad terms](https://www.eurorad.org/terms-and-conditions), we provide only the case number, image IDs and official case URL for these cases. The downloadable splits contain **2,917 train cases and 552 test cases**.
 
 **Links**
 - Paper: [ICLR 2026 / OpenReview](https://openreview.net/forum?id=h2p5eOFpcF) · [arXiv](https://arxiv.org/abs/2604.16506) · [Author full text](https://benluwang.github.io/papers/medthinkvqa/)
@@ -143,7 +143,7 @@ Notes:
 - `train.parquet`, `test.parquet`, `train.jsonl`, and `test.jsonl`
 - In the Parquet viewer, image slots may additionally appear as embedded `image_01` ... `image_49` image features.
 - The original release uses `images/caseXXXXX/<img_id>.jpg`. For FullView, extract `images.zip` and use the recorded paths, or load the embedded images from Parquet.
-- Earlier cases are listed in `index_only/train.jsonl` and `index_only/test.jsonl`.
+- Each entry in `index_only/train.jsonl` and `index_only/test.jsonl` contains `case_number`, `image_ids` and `case_url`. Browse the [training links](EURORAD_LINKS.md#training-set) or [test links](EURORAD_LINKS.md#test-set).
 
 Example row excerpt from the original `test.jsonl`
 ```json
