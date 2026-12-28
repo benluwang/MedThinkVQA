@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build docs/benchmark.json from selected_model_newacc_updated.csv."""
+"""Build the original 720-case archive in docs/benchmark.json."""
 
 from __future__ import annotations
 
@@ -97,7 +97,9 @@ def build_entries(csv_path: Path) -> list[dict[str, Any]]:
 
 def build_payload(csv_path_for_meta: str, entries: list[dict[str, Any]]) -> dict[str, Any]:
     return {
-        "name": "MedThinkVQA Benchmark Leaderboard",
+        "name": "MedThinkVQA Original",
+        "split_id": "original",
+        "test_cases": 720,
         "source_csv": csv_path_for_meta,
         "generated_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "entries": entries,
@@ -117,6 +119,8 @@ def main() -> int:
     input_path_for_meta = Path(args.input).as_posix()
     output_path = Path(args.output).resolve()
 
+    if output_path.name == "fullview.json":
+        raise SystemExit("This script only builds the original 720-case archive.")
     entries = build_entries(input_path)
     payload = build_payload(input_path_for_meta, entries)
 

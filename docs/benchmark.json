@@ -1,5 +1,7 @@
 {
-  "name": "MedThinkVQA Benchmark Leaderboard",
+  "name": "MedThinkVQA Original",
+  "split_id": "original",
+  "test_cases": 720,
   "source_csv": "selected_model_newacc_updated.csv",
   "generated_at": "2026-11-30T00:26:21Z",
   "entries": [

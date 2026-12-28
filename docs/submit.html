@@ -145,21 +145,20 @@
     <a href="index.html">MedThinkVQA</a>
     <a href="https://github.com/benluwang/MedThinkVQA#readme" target="_blank" rel="noopener noreferrer">Overview</a>
     <a href="https://github.com/benluwang/MedThinkVQA" target="_blank" rel="noopener noreferrer">Code</a>
-    <a href="https://huggingface.co/datasets/bio-nlp-umass/MedThinkVQA" target="_blank" rel="noopener noreferrer">Data</a>
-    <a href="index.html">Leaderboard</a>
+    <a href="https://huggingface.co/datasets/bio-nlp-umass/MedThinkVQA-FullView" target="_blank" rel="noopener noreferrer">FullView data</a>
+    <a href="index.html?split=fullview#leaderboard">Leaderboard</a>
   </nav>
 </header>
 
 <main>
   <section class="hero">
-    <h1>Submission Guide</h1>
+    <h1>FullView submission guide</h1>
     <p class="muted">
-      Official leaderboard submissions are managed in GitHub Issues:
+      Use all 552 cases in the FullView test split. Submit your results through
       <a class="link" href="https://github.com/benluwang/MedThinkVQA/issues" target="_blank" rel="noopener noreferrer">github.com/benluwang/MedThinkVQA/issues</a>
     </p>
     <div class="notice">
-      <b>Reminder:</b> MedThinkVQA data are licensed under CC BY-NC-SA 4.0 for research and education only, not for clinical use.
-      The current leaderboard uses the released test split.
+      <strong>The original 720-case leaderboard is archived.</strong> The paper used a different test set. Results on the current 552 cases are scored separately. Use the FullView images even if you have a previous copy of the data.
     </div>
   </section>
 
@@ -169,65 +168,42 @@
       <article class="step">
         <span class="step-index">Step 1</span>
         <h3>Evaluate</h3>
-        <p>Download the released test split from <a class="link" href="https://huggingface.co/datasets/bio-nlp-umass/MedThinkVQA" target="_blank" rel="noopener noreferrer">Hugging Face</a> and prepare predictions in the required JSONL format.</p>
+        <p>Download the FullView test split from <a class="link" href="https://huggingface.co/datasets/bio-nlp-umass/MedThinkVQA-FullView" target="_blank" rel="noopener noreferrer">Hugging Face</a> into a clean directory. Use the recorded image paths or embedded images. File extensions vary.</p>
       </article>
       <article class="step">
         <span class="step-index">Step 2</span>
         <h3>Format</h3>
-        <p>Keep all original sample fields unchanged and append model outputs in required fields.</p>
+        <p>Write one JSONL row per test case with just the case number and predicted answer. Keep the original answer order.</p>
       </article>
       <article class="step">
         <span class="step-index">Step 3</span>
         <h3>Submit</h3>
-        <p>Create a GitHub Issue, attach prediction JSONL and any external metrics summary you computed, then provide model metadata and link.</p>
+        <p>Open a GitHub issue with your predictions, dataset revision, score, model details and evaluation settings.</p>
       </article>
     </div>
   </section>
 
   <section class="card">
-    <h2 style="margin-top:0;">Result File Requirements</h2>
+    <h2 style="margin-top:0;">Prediction file</h2>
+    <p>Provide 552 unique rows in <code>fullview_predictions.jsonl</code>. Each line contains exactly two fields.</p>
     <ul>
-      <li><code>prediction</code> (required): final option label, one of <code>"A"</code> to <code>"E"</code>.</li>
-      <li><code>prediction_rationale</code> (recommended): reasoning trace produced during inference.</li>
-      <li><code>prediction_twi</code> (optional): structured TwI step outputs for richer analysis.</li>
+      <li><code>case_number</code> is the integer from the dataset title, such as 19254 in “Case number 19254”.</li>
+      <li><code>prediction</code> is a single uppercase letter A through E. Use JSON <code>null</code> for a failed or unanswered case. It counts as incorrect.</li>
     </ul>
-    <p class="muted">Use a clear file name, for example <code>medthinkvqa_test_submission.jsonl</code>.</p>
+    <pre><code>{"case_number":19254,"prediction":"B"}</code></pre>
+    <p class="muted">This example illustrates the file format. Calculate accuracy as the number of correct answers divided by 552. Exclude all index-only entries.</p>
+    <div class="notice"><strong>Keep case content out of public submissions.</strong> Omit images, clinical text, captions, answer choices, reference answers, reasoning traces and original dataset rows from the issue and attachments.</div>
   </section>
 
   <section class="card">
-    <h2 style="margin-top:0;">Example JSON Object</h2>
-    <pre><code>{
-  "title": "Case number 19254",
-  "CLINICAL_HISTORY": "...",
-  "image_count": 2,
-  "image_01_id": "abc123",
-  "image_01_path": "images/case19254/abc123.jpg",
-  "image_01_modality": "MRI",
-  "image_01_sub_modality": "Conventional MRI",
-  "image_02_id": "def456",
-  "image_02_path": "images/case19254/def456.jpg",
-  "image_02_modality": "CT",
-  "image_02_sub_modality": "HRCT / Thin-slice CT",
-  "options": {"A": "...", "B": "...", "C": "...", "D": "...", "E": "..."},
-  "correct_answer": "C",
-  "prediction": "C",
-  "prediction_rationale": "...",
-  "prediction_twi": {
-    "step1_per_image_findings": ["..."],
-    "step2_integrated_summary": "...",
-    "step3_differential_reasoning": "..."
-  }
-}</code></pre>
-  </section>
-
-  <section class="card">
-    <h2 style="margin-top:0;">Submission Checklist</h2>
+    <h2 style="margin-top:0;">Submission checklist</h2>
     <ol>
-      <li>Create a submission issue in the MedThinkVQA repository.</li>
-      <li>Attach prediction JSONL and, if available, a short metrics summary from your own evaluation pipeline.</li>
-      <li>Include model name, organization, date, open-source status, and reference link.</li>
+      <li>Identify the dataset as <code>bio-nlp-umass/MedThinkVQA-FullView</code>. Include its <a class="link" href="https://huggingface.co/datasets/bio-nlp-umass/MedThinkVQA-FullView/commits/main">commit SHA</a>, the test split, and the number correct out of 552.</li>
+      <li>Include the model name and version, organization, reference link, evaluation date, input preprocessing, prompt template without case data, and decoding settings.</li>
+      <li>Attach the two-field predictions to a <a class="link" href="https://github.com/benluwang/MedThinkVQA/issues/new">new issue</a>. Zip the JSONL file if needed.</li>
     </ol>
-    <p class="muted">After verification, entries are merged into <code>docs/benchmark.json</code> and reflected on the leaderboard site.</p>
+    <p>Verified entries appear on the <a class="link" href="index.html?split=fullview#leaderboard">FullView leaderboard</a>. The <a class="link" href="index.html?split=original#leaderboard">original 720-case archive</a> is kept separately.</p>
+    <p class="muted">MedThinkVQA is for research and education under CC BY-NC-SA 4.0. It is unsuitable for clinical use.</p>
   </section>
 </main>
 </body>

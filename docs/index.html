@@ -183,18 +183,22 @@
       <a class="btn" href="https://benluwang.github.io/papers/medthinkvqa/" target="_blank" rel="noopener noreferrer">Paper</a>
       <a class="btn" href="https://github.com/benluwang/MedThinkVQA#readme" target="_blank" rel="noopener noreferrer">Overview</a>
       <a class="btn" href="https://github.com/benluwang/MedThinkVQA" target="_blank" rel="noopener noreferrer">Code</a>
-      <a class="btn" href="https://huggingface.co/datasets/bio-nlp-umass/MedThinkVQA" target="_blank" rel="noopener noreferrer">Data</a>
+      <a class="btn" href="https://huggingface.co/datasets/bio-nlp-umass/MedThinkVQA-FullView" target="_blank" rel="noopener noreferrer">FullView data</a>
       <a class="btn" href="presentation.html">Presentation</a>
       <a class="btn" href="submit.html">Submit</a>
     </p>
 
     <div class="warn card" style="margin-top: 18px; margin-bottom: 0;">
-      <b>Status:</b> Train and test splits are available on Hugging Face.<br/>
+      <strong>Choose the test set used for your run.</strong> The paper used 720 cases. New submissions use the 552 FullView cases. Scores across these sets are not directly comparable.<br/>
       <span class="muted">This dataset is for research/education only (CC BY-NC-SA 4.0) and is not for clinical use.</span>
     </div>
 
+    <div class="links" role="group" aria-label="Select leaderboard">
+      <a class="btn" id="originalLink" href="?split=original#leaderboard">Original · 720 cases</a>
+      <a class="btn" id="fullviewLink" href="?split=fullview#leaderboard">FullView · 552 cases</a>
+    </div>
     <div class="hero-stats">
-      <div class="stat"><small>Source</small><strong id="statType">Benchmark</strong></div>
+      <div class="stat"><small>Test set</small><strong id="statType">…</strong></div>
       <div class="stat"><small>Best Model</small><strong id="statLeader">-</strong></div>
       <div class="stat"><small>Entries</small><strong id="statEntries">-</strong></div>
       <div class="stat"><small>Last Updated (UTC)</small><strong id="statUpdated">-</strong></div>
@@ -204,6 +208,7 @@
   <section id="news" class="card">
     <h2 style="margin-top:0;">News</h2>
     <ul>
+      <li><span class="nowrap">[2026-12-28]</span> <a href="?split=fullview#leaderboard">FullView</a> opens for 552-case submissions. The 720-case results remain available in the <a href="?split=original#leaderboard">original archive</a>.</li>
       <li><span class="nowrap">[2026-04-05]</span> Train and test splits were released on Hugging Face.</li>
       <li><span class="nowrap">[2026-04-05]</span> Public dataset link updated to the canonical Hugging Face page.</li>
       <li><span class="nowrap">[2026-03-04]</span> Leaderboard and submission flow are live.</li>
@@ -211,7 +216,11 @@
   </section>
 
   <section id="leaderboard" class="card">
-    <h2 style="margin-top:0;">Leaderboard</h2>
+    <h2 id="boardTitle" style="margin-top:0;">Leaderboard</h2>
+    <p class="links" style="margin:0 0 12px">
+      <a id="otherBoard" href="?split=fullview#leaderboard">View FullView results</a>
+      <a href="submit.html">Submit a FullView result</a>
+    </p>
     <div id="meta" class="muted">Loading...</div>
 
     <div id="officialControls">
@@ -252,7 +261,7 @@
     </div>
 
     <div class="muted" style="margin-top:10px;">
-      <span id="tableHint">Default view shows all benchmark ACC scores. Scroll vertically to browse all rows.</span>
+      <span id="tableHint">Accuracy is the percentage of correct answers across the entire selected test set.</span>
     </div>
     <div id="resultMeta" class="muted" style="margin-top:6px;"></div>
 
@@ -279,7 +288,7 @@
 
 <footer>
   <div style="max-width:1100px;margin:0 auto;">
-    <span class="muted">Maintained via GitHub Issues. Update file: <code>docs/benchmark.json</code>.</span>
+    <span class="muted">See the <a href="submit.html">submission guide</a> for the FullView evaluation protocol.</span>
   </div>
 </footer>
 
@@ -406,7 +415,7 @@
       const td = document.createElement("td");
       td.colSpan = COLUMNS.length;
       td.className = "muted";
-      td.textContent = "No benchmark rows match current filters.";
+      td.textContent = total ? "No results match these filters." : "No verified FullView submissions yet.";
       tr.appendChild(td);
       tbody.appendChild(tr);
     }
@@ -463,10 +472,27 @@
   }
 
   async function init() {
-    state.data = await loadJson("./benchmark.json");
-    const generated = state.data.generated_at ? `generated at: ${state.data.generated_at}` : "";
-    const source = state.data.source_csv ? `source: ${state.data.source_csv}` : "";
-    document.getElementById("meta").textContent = `${state.data.name}${generated ? " | " + generated : ""}${source ? " | " + source : ""}`;
+    const full = new URLSearchParams(location.search).get("split") === "fullview";
+    const id = full ? "fullview" : "original";
+    const count = full ? 552 : 720;
+    const title = full ? "FullView · 552 cases" : "Original · 720 cases";
+    const active = document.getElementById(id + "Link");
+    active.classList.add("primary");
+    active.setAttribute("aria-current", "page");
+    document.getElementById("statType").textContent = title;
+    document.getElementById("boardTitle").textContent = title + (full ? " · Leaderboard" : " · Archive");
+    const other = document.getElementById("otherBoard");
+    other.href = full ? "?split=original#leaderboard" : "?split=fullview#leaderboard";
+    other.textContent = full ? "View the 720-case archive" : "View the 552-case leaderboard";
+    const data = await loadJson(full ? "./fullview.json" : "./benchmark.json");
+    if (data.split_id !== id || data.test_cases !== count || !Array.isArray(data.entries)) {
+      throw new Error("Test set mismatch. Please reload the page.");
+    }
+    state.data = data;
+    document.getElementById("meta").textContent = full
+      ? "All 552 FullView test cases count toward accuracy. Compare results only within this board."
+      : "These historical scores use the original 720 test cases. The current public test set contains 552 cases and cannot reproduce this ranking.";
+    document.getElementById("officialControls").hidden = data.entries.length === 0;
     bindUI();
     updateHeroStats();
     renderTable();

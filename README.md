@@ -7,10 +7,12 @@ Unlike prior medical VQA benchmarks that typically contain ≤1 image per case, 
 >
 > Both releases now include [direct links to all 4,598 Eurorad cases published before July 6, 2015](https://github.com/benluwang/MedThinkVQA/blob/main/EURORAD_LINKS.md). In line with the [Eurorad terms](https://www.eurorad.org/terms-and-conditions), we provide only the case number, image IDs and official case URL for these cases. The downloadable splits contain **2,917 train cases and 552 test cases**.
 
+The paper and the original leaderboard used 720 test cases. New submissions use all 552 FullView test cases. Scores across the two sets are not directly comparable. Report the dataset revision and the number of cases evaluated.
+
 **Links**
 - Paper: [ICLR 2026 / OpenReview](https://openreview.net/forum?id=h2p5eOFpcF) · [arXiv](https://arxiv.org/abs/2604.16506) · [Author full text](https://benluwang.github.io/papers/medthinkvqa/)
-- Hugging Face Dataset: https://huggingface.co/datasets/bio-nlp-umass/MedThinkVQA
-- Leaderboard: https://benluwang.github.io/MedThinkVQA/
+- [FullView dataset](https://huggingface.co/datasets/bio-nlp-umass/MedThinkVQA-FullView) · [Original images](https://huggingface.co/datasets/bio-nlp-umass/MedThinkVQA)
+- [Original 720-case leaderboard](https://benluwang.github.io/MedThinkVQA/?split=original#leaderboard) · [FullView 552-case leaderboard](https://benluwang.github.io/MedThinkVQA/?split=fullview#leaderboard)
 - Submission Guide: https://benluwang.github.io/MedThinkVQA/submit.html
 
 ## ICLR Presentation
