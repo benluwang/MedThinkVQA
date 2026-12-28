@@ -3,6 +3,10 @@
 MedThinkVQA is an expert-annotated benchmark for **multi-image** diagnostic reasoning in radiology.  
 Unlike prior medical VQA benchmarks that typically contain ≤1 image per case, MedThinkVQA requires models to **extract evidence from each image**, **integrate cross-view information**, and **perform differential-diagnosis reasoning**.
 
+> **December 2026 update.** [MedThinkVQA FullView](https://huggingface.co/datasets/bio-nlp-umass/MedThinkVQA-FullView) restores image areas cropped by the original 480 × 480 previews. FullView also removes 19 images assigned to the wrong training cases. The retained cases keep their split, questions and answers.
+>
+> Under the [Eurorad terms](https://www.eurorad.org/terms-and-conditions), both current releases provide only case numbers and image IDs for cases published before July 6, 2015. The downloadable splits contain **2,917 train cases and 552 test cases**.
+
 **Links**
 - Paper: [ICLR 2026 / OpenReview](https://openreview.net/forum?id=h2p5eOFpcF) · [arXiv](https://arxiv.org/abs/2604.16506) · [Author full text](https://benluwang.github.io/papers/medthinkvqa/)
 - Hugging Face Dataset: https://huggingface.co/datasets/bio-nlp-umass/MedThinkVQA
@@ -54,7 +58,7 @@ Additionally, MedThinkVQA includes a **Medical Education Case Discussion** task 
 
 ---
 
-## Dataset
+## Dataset as reported in the paper
 
 MedThinkVQA is a multi-image, multi-modality, and partially longitudinal benchmark.
 
@@ -97,7 +101,7 @@ MedThinkVQA is a multi-image, multi-modality, and partially longitudinal benchma
 ```python
 from datasets import load_dataset
 
-ds = load_dataset("bio-nlp-umass/MedThinkVQA", split="test")
+ds = load_dataset("bio-nlp-umass/MedThinkVQA-FullView", split="test")
 sample = ds[0]
 print(sample["CLINICAL_HISTORY"])
 print(sample["options"])
@@ -106,7 +110,8 @@ print(sample["image_01_path"])
 print(sample["image_01_caption"])
 ```
 
-- https://huggingface.co/datasets/bio-nlp-umass/MedThinkVQA
+- [FullView](https://huggingface.co/datasets/bio-nlp-umass/MedThinkVQA-FullView) · [Original release](https://huggingface.co/datasets/bio-nlp-umass/MedThinkVQA)
+
 ---
 
 ## Data Format
@@ -137,9 +142,10 @@ Notes:
 
 - `train.parquet`, `test.parquet`, `train.jsonl`, and `test.jsonl`
 - In the Parquet viewer, image slots may additionally appear as embedded `image_01` ... `image_49` image features.
-- Image files live under `images/caseXXXXX/<img_id>.jpg`.
+- The original release uses `images/caseXXXXX/<img_id>.jpg`. For FullView, extract `images.zip` and use the recorded paths, or load the embedded images from Parquet.
+- Earlier cases are listed in `index_only/train.jsonl` and `index_only/test.jsonl`.
 
-Example row excerpt from `test.jsonl`:
+Example row excerpt from the original `test.jsonl`
 ```json
 {
   "title": "Case number 19254",
